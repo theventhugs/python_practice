@@ -1,7 +1,8 @@
+import os
 from pymongo import MongoClient
 from bson import objectid  # mongodb store video_ids in bson format not in string fromat not even in json format
 
-client = MongoClient("mongodb+srv://youtubepy:youtubepy@cluster0.ngdvb1p.mongodb.net/") #No need to close this connection
+client = MongoClient(os.environ["MONGODB_URI"])  # No need to close this connection
 db = client["ytmanager"]
 video_collection = db["videos"]
 # It won't reflect in the dashboard untill and unless you add something to it
